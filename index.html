@@ -210,8 +210,23 @@
             <span>نسبة الإنجاز اليومي</span>
             <strong id="progressPercent">0%</strong>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
-            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          <div class="progress-bar-row">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <button
+              type="button"
+              id="resetProgressBtn"
+              class="reset-progress-btn"
+              title="إعادة تعيين نسبة الإنجاز إلى 0%"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>تصفير الإنجاز</span>
+            </button>
           </div>
         </div>
 
@@ -264,6 +279,18 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Confirm Reset Progress Modal -->
+  <div id="resetConfirmModal" class="confirm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle">
+    <div class="confirm-dialog">
+      <h3 id="resetConfirmTitle">تصفير الإنجاز اليومي</h3>
+      <p>هل تريد إعادة تعيين نسبة الإنجاز إلى 0%؟ سيتم إلغاء تحديد المهام المكتملة مع بقائها في القائمة.</p>
+      <div class="confirm-actions">
+        <button type="button" id="cancelResetBtn" class="btn btn-secondary">إلغاء</button>
+        <button type="button" id="confirmResetBtn" class="btn btn-danger">تأكيد التصفير</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Notification -->

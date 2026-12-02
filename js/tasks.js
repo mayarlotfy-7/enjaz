@@ -43,6 +43,10 @@
     const progressPercent = document.getElementById("progressPercent");
     const progressFill = document.getElementById("progressFill");
     const progressBarTrack = document.getElementById("progressBarTrack");
+    const resetProgressBtn = document.getElementById("resetProgressBtn");
+    const resetConfirmModal = document.getElementById("resetConfirmModal");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
     const clearCompletedBtn = document.getElementById("clearCompletedBtn");
     const filterChips = document.querySelectorAll(".filter-chip");
     const countAllEl = document.getElementById("countAll");
@@ -111,6 +115,7 @@
       countCompletedEl.textContent = String(completed);
 
       clearCompletedBtn.classList.toggle("hidden", completed === 0);
+      resetProgressBtn.disabled = completed === 0;
     }
 
     function getFilteredTasks() {
@@ -197,6 +202,24 @@
       showToast("تم حذف المهام المكتملة");
     }
 
+    function openResetConfirm() {
+      if (!tasks.some((t) => t.completed)) return;
+      resetConfirmModal.classList.remove("hidden");
+      cancelResetBtn.focus();
+    }
+
+    function closeResetConfirm() {
+      resetConfirmModal.classList.add("hidden");
+    }
+
+    function resetDailyProgress() {
+      tasks = tasks.map((t) => ({ ...t, completed: false }));
+      saveTasks(tasks);
+      closeResetConfirm();
+      render();
+      showToast("تم تصفير نسبة الإنجاز اليومي إلى 0%");
+    }
+
     taskForm.addEventListener("submit", (e) => {
       e.preventDefault();
       addTask(taskTitleInput.value, taskPrioritySelect.value);
@@ -205,6 +228,21 @@
     });
 
     clearCompletedBtn.addEventListener("click", clearCompleted);
+    resetProgressBtn.addEventListener("click", openResetConfirm);
+    cancelResetBtn.addEventListener("click", closeResetConfirm);
+    confirmResetBtn.addEventListener("click", resetDailyProgress);
+
+    resetConfirmModal.addEventListener("click", (e) => {
+      if (e.target === resetConfirmModal) {
+        closeResetConfirm();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !resetConfirmModal.classList.contains("hidden")) {
+        closeResetConfirm();
+      }
+    });
 
     filterChips.forEach((chip) => {
       chip.addEventListener("click", () => {

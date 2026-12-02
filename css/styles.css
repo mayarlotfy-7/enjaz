@@ -660,12 +660,51 @@ html[data-theme="dark"] .btn-primary {
   font-variant-numeric: tabular-nums;
 }
 
+.progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .progress-track {
+  flex: 1;
   height: 10px;
-  width: 100%;
   background: var(--ring-track);
   border-radius: 999px;
   overflow: hidden;
+}
+
+.reset-progress-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.reset-progress-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.reset-progress-btn:hover:not(:disabled) {
+  color: var(--prio-high);
+  border-color: var(--prio-high);
+  background: var(--prio-high-bg);
+}
+
+.reset-progress-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .progress-fill {
@@ -922,6 +961,57 @@ html[data-theme="dark"] .task-checkbox:checked::after {
 
 .empty-state p {
   font-size: 0.94rem;
+}
+
+/* Confirm Modal */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 18, 21, 0.52);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 120;
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+  animation: slideIn 0.18s ease-out;
+}
+
+.confirm-dialog h3 {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.confirm-dialog p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: var(--prio-high);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
 }
 
 /* Toast */
