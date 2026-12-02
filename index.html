@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنجاز — مساعد التركيز والمهام اليومية</title>
+  <meta name="description" content="تطبيق إنجاز لمساعدتك على التركيز وإدارة مهامك اليومية وتدوين ملاحظاتك السريعة بتصميم عصري هادئ." />
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>إنجاز</h1>
+          <p>مساعد التركيز والمهام اليومية</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="today-badge" id="todayDate" aria-label="تاريخ اليوم"></div>
+
+        <div class="sessions-pill" title="جلسات التركيز المكتملة اليوم">
+          <span class="sessions-dot" aria-hidden="true"></span>
+          <span>الجلسات: <strong id="sessionsCount">0</strong></span>
+        </div>
+
+        <button
+          type="button"
+          id="soundToggleBtn"
+          class="icon-btn"
+          aria-label="تبديل صوت التنبيه"
+          title="تبديل صوت التنبيه"
+        >
+          <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          title="تبديل المظهر"
+        >
+          <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="sunIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="themeLabel">الوضع الليلي</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Column 1: Pomodoro Timer & Quick Notes -->
+      <div class="left-column">
+        <!-- Pomodoro Timer Card -->
+        <section class="card timer-card" aria-labelledby="timerHeading">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 id="timerHeading">مؤقت بومودورو</h2>
+              <span class="mode-badge" id="activeModeBadge">جلسة تركيز</span>
+            </div>
+          </div>
+
+          <!-- Preset Mode Tabs -->
+          <div class="mode-tabs" role="tablist" aria-label="أوضاع المؤقت">
+            <button type="button" class="mode-tab active" data-mode="focus" role="tab" aria-selected="true">
+              تركيز (25 د)
+            </button>
+            <button type="button" class="mode-tab" data-mode="short" role="tab" aria-selected="false">
+              استراحة قصيرة (5 د)
+            </button>
+            <button type="button" class="mode-tab" data-mode="long" role="tab" aria-selected="false">
+              استراحة طويلة (15 د)
+            </button>
+          </div>
+
+          <!-- Circular Progress Ring & Time Display -->
+          <div class="timer-ring-wrapper">
+            <svg class="timer-svg" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="104"></circle>
+            </svg>
+            <div class="timer-center">
+              <div class="timer-display" id="timerDisplay" aria-live="polite">25:00</div>
+              <div class="timer-status" id="timerStatus">جاهز للبدء</div>
+            </div>
+          </div>
+
+          <!-- Manual Minutes Control -->
+          <div class="duration-adjuster" aria-label="تعديل مدة المؤقت بالدقائق">
+            <span class="adjuster-label">تعديل الدقائق يدوياً:</span>
+            <div class="adjuster-controls">
+              <button type="button" id="decreaseMinBtn" class="step-btn" aria-label="إنقاص دقيقة">−</button>
+              <div class="minutes-input-wrap">
+                <input
+                  type="number"
+                  id="customMinutesInput"
+                  min="1"
+                  max="180"
+                  value="25"
+                  aria-label="عدد الدقائق"
+                />
+                <span>دقيقة</span>
+              </div>
+              <button type="button" id="increaseMinBtn" class="step-btn" aria-label="زيادة دقيقة">+</button>
+            </div>
+          </div>
+
+          <!-- Timer Action Buttons -->
+          <div class="timer-controls">
+            <button type="button" id="startBtn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>بدء</span>
+            </button>
+            <button type="button" id="pauseBtn" class="btn btn-secondary" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+              <span>إيقاف مؤقت</span>
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>إعادة ضبط</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Quick Notes Section -->
+        <section class="card notes-card" aria-labelledby="notesHeading">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 id="notesHeading">الملاحظات السريعة</h2>
+              <span class="save-indicator" id="notesSaveStatus">محفوظ تلقائياً</span>
+            </div>
+            <button type="button" id="clearNotesBtn" class="text-btn" title="مسح الملاحظات">
+              مسح الكل
+            </button>
+          </div>
+
+          <textarea
+            id="quickNotes"
+            class="notes-textarea"
+            placeholder="دوّن أفكارك السريعة، روابطك المهمة، أو ما يخطر ببالك هنا... يتم الحفظ تلقائياً."
+            aria-label="مساحة الملاحظات السريعة"
+          ></textarea>
+
+          <div class="notes-footer">
+            <span id="notesCount">0 حرف</span>
+            <span class="notes-hint">تُحفظ الملاحظات محلياً في متصفحك</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Column 2: Daily To-Do List -->
+      <section class="card tasks-card" aria-labelledby="tasksHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 id="tasksHeading">قائمة المهام اليومية</h2>
+            <span class="tasks-summary" id="tasksSummary">0 من 0 مكتملة</span>
+          </div>
+          <button type="button" id="clearCompletedBtn" class="text-btn hidden">
+            حذف المكتملة
+          </button>
+        </div>
+
+        <!-- Daily Progress Bar -->
+        <div class="progress-section" aria-label="نسبة الإنجاز اليومي">
+          <div class="progress-meta">
+            <span>نسبة الإنجاز اليومي</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <div class="task-input-row">
+            <input
+              type="text"
+              id="taskTitleInput"
+              class="task-input"
+              placeholder="أضف مهمة جديدة ليومك..."
+              maxlength="140"
+              required
+              aria-label="عنوان المهمة"
+            />
+            <select id="taskPrioritySelect" class="priority-select" aria-label="أولوية المهمة">
+              <option value="high">أولوية عالية</option>
+              <option value="medium" selected>أولوية متوسطة</option>
+              <option value="low">أولوية منخفضة</option>
+            </select>
+            <button type="submit" class="btn btn-primary add-task-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>إضافة</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Task Filter Tabs -->
+        <div class="task-filters" role="group" aria-label="تصفية المهام">
+          <button type="button" class="filter-chip active" data-filter="all">الكل (<span id="countAll">0</span>)</button>
+          <button type="button" class="filter-chip" data-filter="active">قيد التنفيذ (<span id="countActive">0</span>)</button>
+          <button type="button" class="filter-chip" data-filter="completed">المكتملة (<span id="countCompleted">0</span>)</button>
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+        <!-- Empty State -->
+        <div id="tasksEmptyState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <p id="emptyStateMessage">لا توجد مهام بعد. ابدأ بإضافة أول مهمة ليومك!</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/timer.js"></script>
+  <script defer src="js/tasks.js"></script>
+  <script defer src="js/notes.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
